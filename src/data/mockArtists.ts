@@ -1,4 +1,110 @@
-import type { GraphData } from '../types';
+import type { GraphData, ArtistDetail } from '../types';
+
+/** Mock artist detail for bottom sheet. Keys match node ids. */
+export const MOCK_ARTIST_DETAILS: Record<string, ArtistDetail> = {
+  center: {
+    id: 'center',
+    name: 'Daft Punk',
+    genres: ['Electronic', 'French House'],
+    country: 'France',
+    aliases: ['DP', 'Darlin'],
+    microgenres: ['French House', 'Disco House', 'Synth-Pop'],
+    labels: ['Virgin Records', 'Columbia Records', 'Daft Life'],
+    soundCloudUrl: 'https://soundcloud.com/daftpunk',
+    tracks: [
+      { id: 't1', title: 'Around the World', duration: '7:08', isPlaying: false },
+      { id: 't2', title: 'One More Time', duration: '5:20', isPlaying: true },
+      { id: 't3', title: 'Digital Love', duration: '5:01', isPlaying: false },
+      { id: 't4', title: 'Harder, Better, Faster, Stronger', duration: '3:44', isPlaying: false },
+      { id: 't5', title: 'Get Lucky', duration: '6:08', isPlaying: false },
+    ],
+  },
+  s1: {
+    id: 's1',
+    name: 'Justice',
+    genres: ['Electronic', 'French House'],
+    country: 'France',
+    aliases: ['Justice x Simian'],
+    microgenres: ['Nu-Disco', 'Electro House'],
+    labels: ['Ed Banger Records'],
+    soundCloudUrl: 'https://soundcloud.com/justice',
+    tracks: [
+      { id: 'j1', title: 'D.A.N.C.E.', duration: '4:02', isPlaying: false },
+      { id: 'j2', title: 'Genesis', duration: '3:54', isPlaying: false },
+      { id: 'j3', title: 'DVNO', duration: '3:58', isPlaying: false },
+      { id: 'j4', title: 'We Are Your Friends', duration: '4:19', isPlaying: false },
+      { id: 'j5', title: 'Safe and Sound', duration: '5:45', isPlaying: false },
+    ],
+  },
+  s2: {
+    id: 's2',
+    name: 'The Chemical Brothers',
+    genres: ['Electronic', 'Big Beat'],
+    country: 'United Kingdom',
+    aliases: ['The Dust Brothers'],
+    microgenres: ['Big Beat', 'Trip-Hop', 'Electronica'],
+    labels: ['Virgin Records', 'Astralwerks'],
+    soundCloudUrl: 'https://soundcloud.com/thechemicalbrothers',
+    tracks: [
+      { id: 'c1', title: 'Block Rockin\' Beats', duration: '5:14', isPlaying: false },
+      { id: 'c2', title: 'Galvanize', duration: '6:33', isPlaying: false },
+      { id: 'c3', title: 'Hey Boy Hey Girl', duration: '4:50', isPlaying: false },
+      { id: 'c4', title: 'Setting Sun', duration: '5:29', isPlaying: false },
+      { id: 'c5', title: 'Go', duration: '4:20', isPlaying: false },
+    ],
+  },
+  s3: {
+    id: 's3',
+    name: 'Kraftwerk',
+    genres: ['Electronic', 'Krautrock'],
+    country: 'Germany',
+    aliases: ['Kling Klang'],
+    microgenres: ['Krautrock', 'Electronic', 'Minimal'],
+    labels: ['Kling Klang', 'EMI'],
+    soundCloudUrl: 'https://soundcloud.com/kraftwerk',
+    tracks: [
+      { id: 'k1', title: 'The Model', duration: '3:38', isPlaying: false },
+      { id: 'k2', title: 'Computer Love', duration: '7:15', isPlaying: false },
+      { id: 'k3', title: 'Autobahn', duration: '22:43', isPlaying: false },
+      { id: 'k4', title: 'Trans-Europe Express', duration: '6:36', isPlaying: false },
+      { id: 'k5', title: 'Radioactivity', duration: '6:41', isPlaying: false },
+    ],
+  },
+  s4: {
+    id: 's4',
+    name: 'LCD Soundsystem',
+    genres: ['Dance-Punk', 'Electronic'],
+    country: 'United States',
+    aliases: ['LCD'],
+    microgenres: ['Dance-Punk', 'Indie Dance'],
+    labels: ['DFA Records'],
+    soundCloudUrl: 'https://soundcloud.com/lcdsoundsystem',
+    tracks: [
+      { id: 'l1', title: 'Daft Punk Is Playing at My House', duration: '5:16', isPlaying: false },
+      { id: 'l2', title: 'All My Friends', duration: '7:37', isPlaying: false },
+      { id: 'l3', title: 'Dance Yrself Clean', duration: '8:56', isPlaying: false },
+      { id: 'l4', title: 'Someone Great', duration: '6:25', isPlaying: false },
+      { id: 'l5', title: 'Losing My Edge', duration: '7:51', isPlaying: false },
+    ],
+  },
+  s5: {
+    id: 's5',
+    name: 'Disclosure',
+    genres: ['UK Garage', 'House'],
+    country: 'United Kingdom',
+    aliases: [],
+    microgenres: ['UK Garage', 'Deep House', 'Future Bass'],
+    labels: ['PMR Records', 'Island Records'],
+    soundCloudUrl: 'https://soundcloud.com/disclosure',
+    tracks: [
+      { id: 'd1', title: 'Latch', duration: '4:02', isPlaying: false },
+      { id: 'd2', title: 'White Noise', duration: '4:14', isPlaying: false },
+      { id: 'd3', title: 'When a Fire Starts to Burn', duration: '4:43', isPlaying: false },
+      { id: 'd4', title: 'F for You', duration: '4:28', isPlaying: false },
+      { id: 'd5', title: 'You & Me', duration: '4:08', isPlaying: false },
+    ],
+  },
+};
 
 /** Mock graph data: 1 center artist + 5 similar artists. Prepared for ArtistModal in Step 3. */
 export const MOCK_GRAPH_DATA: GraphData = {

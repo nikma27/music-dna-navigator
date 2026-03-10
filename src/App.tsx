@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
 import { GraphMap } from './components/GraphMap';
+import { ArtistModal } from './components/ArtistModal';
 import type { Artist } from './types';
 import './App.css';
 
@@ -8,10 +9,13 @@ function App() {
 
   const handleNodeClick = useCallback((artist: Artist) => {
     setSelectedArtist(artist);
-    // ArtistModal will be integrated in Step 3
   }, []);
 
   const handleBackgroundClick = useCallback(() => {
+    setSelectedArtist(null);
+  }, []);
+
+  const handleCloseModal = useCallback(() => {
     setSelectedArtist(null);
   }, []);
 
@@ -25,9 +29,7 @@ function App() {
         <GraphMap onNodeClick={handleNodeClick} onBackgroundClick={handleBackgroundClick} />
       </section>
       {selectedArtist && (
-        <aside className="selected-hint" aria-live="polite">
-          Selected: {selectedArtist.name}
-        </aside>
+        <ArtistModal artist={selectedArtist} onClose={handleCloseModal} />
       )}
     </main>
   );

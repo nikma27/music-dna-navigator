@@ -30,15 +30,3 @@
   position: relative;
 }
 
-.selected-hint {
-  position: absolute;
-  bottom: 1rem;
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 0.5rem 1rem;
-  background: var(--surface);
-  border-radius: 999px;
-  font-size: 0.8125rem;
-  color: var(--text-muted);
-  pointer-events: none;
-}
