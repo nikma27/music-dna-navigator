@@ -1,2 +1,3 @@
 # music-dna-navigator
-Музыкальное днк
+
+This repo is being built step by step with Cursor cloud agents.
