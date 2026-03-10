@@ -1,12 +1,20 @@
-export function DnaButton() {
+interface DnaButtonProps {
+  onClick?: () => void;
+  active?: boolean;
+}
+
+export function DnaButton({ onClick, active }: DnaButtonProps) {
   return (
     <button
       type="button"
-      className="shrink-0 w-10 h-10 flex items-center justify-center rounded-xl
-        bg-[var(--color-glass)] backdrop-blur-xl
-        border border-[var(--color-glass-border)]
-        text-zinc-300 hover:text-zinc-100 hover:bg-[var(--color-surface-elevated)]
-        transition-colors active:scale-95"
+      onClick={onClick}
+      className={`shrink-0 w-10 h-10 flex items-center justify-center rounded-xl
+        backdrop-blur-xl border
+        transition-colors active:scale-95
+        ${active
+          ? 'bg-violet-500/30 border-violet-400/40 text-violet-200'
+          : 'bg-[var(--color-glass)] border-[var(--color-glass-border)] text-zinc-300 hover:text-zinc-100 hover:bg-[var(--color-surface-elevated)]'
+        }`}
       aria-label="DNA"
     >
       <DnaIcon />
