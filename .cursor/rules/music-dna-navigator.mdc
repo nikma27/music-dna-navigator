@@ -1,0 +1,81 @@
+---
+description: Music DNA Navigator project rules and conventions
+globs: 
+alwaysApply: true
+---
+
+# Music DNA Navigator Project Rules
+
+## Product context
+This repository contains a Telegram Mini App named "Music DNA Navigator".
+It is a visually stylish, minimalistic, dark-mode music discovery app with a graph-based interface.
+
+## Stack
+- React
+- Vite
+- TypeScript
+- Tailwind CSS
+- Telegram Web Apps SDK
+- react-force-graph for graph rendering
+- Node.js + Express backend proxy
+
+## UX principles
+- Mobile-first always
+- Telegram Mini App friendly spacing
+- Dark mode only
+- Glassmorphism cards, panels, bottom sheets
+- Minimal clutter
+- Smooth, elegant interactions
+- Prefer clarity over flashy complexity
+- All primary interactions must be thumb-friendly
+
+## Visual style
+- Background: dark cosmic gradient with subtle glow/noise
+- Panels: semi-transparent dark glass
+- Accent color: violet / cyan glow
+- Typography: clean, compact, modern
+- Buttons: rounded, soft-glow, high contrast
+- Graph nodes: glowing dots with labels
+- Modal: bottom sheet style
+- Filters: compact and elegant, not bulky
+
+## Architecture rules
+- Keep frontend and backend clearly separated
+- Use reusable components
+- Keep components focused on one responsibility
+- Keep files reasonably small
+- Prefer composition over monolithic files
+- Use strong TypeScript types
+- Put shared types in dedicated files
+- Use mock data before wiring real APIs
+- Avoid premature abstraction, but keep extension points obvious
+
+## Frontend rules
+- Use functional React components
+- Use hooks
+- Prefer local state unless shared state becomes necessary
+- Keep UI components under src/components
+- Keep hooks under src/hooks
+- Keep types under src/types
+- Keep API client code under src/services
+- Keep mock data under src/mocks
+
+## Backend rules
+- Express backend acts as a secure aggregation layer
+- Never expose private API keys in frontend code
+- All third-party API integrations must go through backend services
+- Create separate service files for Last.fm, SoundCloud, MusicBrainz, and Spotify
+- Normalize aggregated data into a shared ArtistDNA-style shape
+
+## Coding rules
+- Use TypeScript strictly
+- Avoid any unless unavoidable
+- Prefer clear naming
+- Do not break existing working code while implementing a new step
+
+## Agent behavior
+- Only modify files relevant to the requested step
+- State which files were created or edited
+- Keep implementation practical and runnable
+- When uncertain, choose the simplest maintainable option
+- For each step, optimize for "works now, extensible later"
